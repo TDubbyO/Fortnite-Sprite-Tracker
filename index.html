@@ -6,7 +6,7 @@
     <title>Fortnite Sprite Collection</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Anton&family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
@@ -98,97 +98,331 @@
         const { useState, useEffect, useRef } = React;
 
         // ============================================
-        // TREASURE HUNTERS SEASON SPRITES (12 sprites)
-        // Colors are a first pass — flag anything you want shifted
+        // SEASON 5 — TREASURE HUNTERS (17 sprites)
         // ============================================
         const BASE_SPRITES = [
             { name: "Lil' Squibbly", color: '#5B3A8E' },
-            { name: 'Plundarrgh', color: '#9C6B30' },
+            { name: 'Plundarrgh', color: '#8C6239' },
             { name: "Lil' Flacko", color: '#1C6EA4' },
             { name: "Barry O'Fish", color: '#2E86AB' },
             { name: 'Exmarks', color: '#C9A66B' },
             { name: 'Re-Pete', color: '#C1440E' },
-            { name: "Halfpeel'd", color: '#F2C14E' },
+            { name: "Halfpeel'd", color: '#D6C94A' },
             { name: 'Chester', color: '#7A4A2B' },
             { name: 'Transponder Snail', color: '#00C2D1' },
             { name: 'Wayfinder', color: '#D4A017' },
-            { name: 'Kelper', color: '#F2805A' },
+            { name: 'Kelper', color: '#FF6B47' },
             { name: 'Sweet Dream', color: '#3B2A5E' },
             { name: 'Squiplash', color: '#B05FD1' },
             { name: "Lil' Uzi Vert Jr.", color: '#D9734E' },
             { name: 'Mini Miku', color: '#2EC4B6' },
-            { name: 'Sir Oscar the Second', color: '#A67C52' },
-            { name: 'Zee', color: '#D94F9B' },
+            { name: 'Sir Oscar the Second', color: '#D6D2C4' },
+            { name: 'Zee', color: '#E619A8' },
         ];
 
-        const sprites = BASE_SPRITES;
+        const S5_ALL_VARIANTS = ['Base', 'Gold', 'Fortune', 'Cursed'];
+
+        const getS5VariantColor = (variant) => {
+            if (variant === 'Fortune') return '#C8102E';
+            if (variant === 'Gold') return '#fbbf24';
+            if (variant === 'Cursed') return '#6A3FA0';
+            return '#D9CFB8';
+        };
+
+        const getS5VariantsForSprite = (spriteName) => {
+            const baseOnly = ['Transponder Snail', 'Sweet Dream', 'Zee'];
+            if (baseOnly.includes(spriteName)) return ['Base'];
+            return S5_ALL_VARIANTS;
+        };
+
+        const S5_THEME = {
+            dark: {
+                bg: 'linear-gradient(180deg, #123A66 0%, #0B2E55 45%, #061B38 100%)',
+                text: '#EAF3FF', primary: '#E8A317', secondary: '#1B9C85', tertiary: '#1B9C85',
+                cardBg: 'rgba(232, 163, 23, 0.10)', cardBorder: '#E8A317', cardGlow: 'none',
+                icon: 'rgba(232, 163, 23, 0.16)',
+            },
+            light: {
+                bg: 'linear-gradient(180deg, #CFE8FB 0%, #8EC6F0 55%, #4E95D1 100%)',
+                text: '#0a1428', primary: '#C98A0A', secondary: '#15806D', tertiary: '#15806D',
+                cardBg: 'rgba(201, 138, 10, 0.12)', cardBorder: '#C98A0A', cardGlow: 'none',
+                icon: 'rgba(201, 138, 10, 0.16)',
+            },
+            master: {
+                bg: 'linear-gradient(180deg, #0A2440 0%, #06192F 55%, #030D1C 100%)',
+                text: '#F6CE7A', primary: '#E8A317', secondary: '#1B9C85', tertiary: '#1B9C85',
+                cardBg: 'rgba(232, 163, 23, 0.15)', cardBorder: '#E8A317',
+                cardGlow: '0 0 20px rgba(232, 163, 23, 0.6)', icon: 'rgba(232, 163, 23, 0.3)',
+            },
+        };
 
         // ============================================
-        // ARCHIVED SPRITES — Season 1 (25) + the just-archived
-        // Treasure Hunters-era 27 (archived Nov 1). Garden is
-        // disabled for now, so this list isn't rendered anywhere
-        // yet, but it's ready for when the Garden comes back.
+        // SEASON 3 — first season Sprites were introduced (25 sprites).
+        // Variant counts are irregular per-sprite (confirmed from the
+        // season asset archive), so they're listed explicitly rather
+        // than derived from a shared rule.
+        // Water, Ghost, and Peeky Peely are flagged unvaulted: true —
+        // they're live again this Infinite season, so this same data
+        // also feeds Infinite's "Unvaulted" section (see below).
         // ============================================
-        const ARCHIVED_SPRITES = [
-            { name: 'John Wick', color: '#8b5a2b' },
-            { name: 'Batman', color: '#1e293b' },
-            { name: 'Water', color: '#3b82f6' },
-            { name: 'Earth', color: '#16a34a' },
-            { name: 'Fire', color: '#ef4444' },
-            { name: 'Duck', color: '#facc15' },
-            { name: 'Ghost', color: '#dea4c3' },
-            { name: 'Dream', color: '#94a3b8' },
-            { name: 'Demon', color: '#991b1b' },
-            { name: 'Punk', color: '#ec4899' },
-            { name: 'King', color: '#7c3aed' },
-            { name: 'Burnt Peanut', color: '#d2a679' },
-            { name: 'Vini Jr.', color: '#22c55e' },
-            { name: 'Zero Point', color: '#c026d3' },
-            { name: 'Fishy', color: '#f97316' },
-            { name: 'Striker', color: '#000000' },
-            { name: 'Aura', color: '#a3a3a3' },
-            { name: 'Boss', color: '#dc2626' },
-            { name: 'Grim', color: '#475569' },
-            { name: 'Air', color: '#d4d0a8' },
-            { name: 'Seven', color: '#617a93' },
-            { name: 'Pollo', color: '#fbbf24' },
-            { name: 'Ironmouse', color: '#fda4af' },
-            { name: "Lootin' Llama", color: '#f472b6' },
-            { name: 'Peeky Peely', color: '#eab308' },
-            { name: 'Jonesy', color: '#daa520' },
-            { name: 'Adventure', color: '#228b22' },
-            { name: 'Bush', color: '#6ba050' },
+        const S3_SPRITES = [
+            { name: 'John Wick', color: '#8b5a2b', variants: ['Base'] },
+            { name: 'Batman', color: '#1e293b', variants: ['Base', 'Cube', 'Galaxy', 'Gold', 'Gummy', 'Holofoil'] },
+            { name: 'Water', color: '#3b82f6', variants: ['Base', 'Galaxy', 'Gem', 'Gold', 'Gummy', 'Holofoil', 'Quack'], unvaulted: true },
+            { name: 'Earth', color: '#1EA54C', variants: ['Base', 'Cube', 'Galaxy', 'Gem', 'Gold', 'Gummy', 'Quack'] },
+            { name: 'Fire', color: '#FF5733', variants: ['Base', 'Cube', 'Galaxy', 'Gold', 'Gummy', 'Holofoil', 'Quack'] },
+            { name: 'Duck', color: '#FFD400', variants: ['Base', 'Galaxy', 'Gem', 'Gold', 'Gummy'] },
+            { name: 'Ghost', color: '#dea4c3', variants: ['Base', 'Galaxy', 'Gold', 'Gummy', 'Holofoil'], unvaulted: true },
+            { name: 'Dream', color: '#94a3b8', variants: ['Base', 'Cube', 'Galaxy', 'Gold', 'Gummy'] },
+            { name: 'Demon', color: '#991b1b', variants: ['Base', 'Galaxy', 'Gem', 'Gold', 'Gummy'] },
+            { name: 'Punk', color: '#A3215C', variants: ['Base', 'Cube', 'Galaxy', 'Gold', 'Gummy'] },
+            { name: 'King', color: '#7c3aed', variants: ['Base', 'Galaxy', 'Gold', 'Gummy', 'Holofoil'] },
+            { name: 'Burnt Peanut', color: '#A67C52', variants: ['Base'] },
+            { name: 'Vini Jr.', color: '#B5DC1E', variants: ['Base'] },
+            { name: 'Zero Point', color: '#c026d3', variants: ['Base', 'Cube', 'Galaxy', 'Gem', 'Gold', 'Gummy', 'Holofoil', 'Quack'] },
+            { name: 'Fishy', color: '#D9650F', variants: ['Base', 'Cube', 'Galaxy', 'Gold', 'Gummy'] },
+            { name: 'Striker', color: '#000000', variants: ['Base', 'Galaxy', 'Gold', 'Gummy', 'Holofoil'] },
+            { name: 'Aura', color: '#a3a3a3', variants: ['Base', 'Galaxy', 'Gem', 'Gold', 'Gummy'] },
+            { name: 'Boss', color: '#A60000', variants: ['Base', 'Cube', 'Galaxy', 'Gold', 'Gummy'] },
+            { name: 'Grim', color: '#475569', variants: ['Base', 'Cube', 'Galaxy', 'Gem', 'Gold', 'Gummy', 'Holofoil'] },
+            { name: 'Air', color: '#EAF4F8', variants: ['Base', 'Galaxy', 'Gold', 'Gummy', 'Holofoil'] },
+            { name: 'Seven', color: '#617a93', variants: ['Base', 'Galaxy', 'Gold', 'Gummy', 'Holofoil'] },
+            { name: 'Pollo', color: '#EAC700', variants: ['Base'] },
+            { name: 'Ironmouse', color: '#fda4af', variants: ['Base'] },
+            { name: "Lootin' Llama", color: '#ec4899', variants: ['Base', 'Galaxy', 'Gem', 'Gold', 'Gummy'] },
+            { name: 'Peeky Peely', color: '#FFE135', variants: ['Base', 'Galaxy', 'Gold', 'Gummy', 'Holofoil'], unvaulted: true },
+        ];
+
+        const S3_ALL_VARIANTS = ['Base', 'Gold', 'Gummy', 'Galaxy', 'Holofoil', 'Gem', 'Quack', 'Cube'];
+
+        const getS3VariantColor = (variant) => ({
+            Base: '#94a3b8', Gold: '#fbbf24', Gummy: '#ec4899', Galaxy: '#3D1A5C',
+            Holofoil: '#14b8a6', Gem: '#ECF8FF', Quack: '#a855f7', Cube: '#1b0e22',
+        }[variant] || '#94a3b8');
+
+        const getS3VariantsForSprite = (spriteName) => {
+            const found = S3_SPRITES.find(sp => sp.name === spriteName);
+            return found ? found.variants : ['Base'];
+        };
+
+        const S3_THEME = {
+            dark: {
+                bg: '#0f172a',
+                text: '#e2e8f0', primary: '#06b6d4', secondary: '#06b6d4', tertiary: '#fbbf24',
+                cardBg: 'rgba(30,41,59,0.4)', cardBorder: 'rgba(100,116,139,0.3)', cardGlow: 'none',
+                icon: 'rgba(6, 182, 212, 0.25)',
+            },
+            light: {
+                bg: '#faf5ff',
+                text: '#4c1d95', primary: '#06b6d4', secondary: '#06b6d4', tertiary: '#fbbf24',
+                cardBg: 'rgba(192, 132, 250, 0.25)', cardBorder: 'rgba(168, 85, 247, 0.6)', cardGlow: 'none',
+                icon: '#a5f3fc',
+            },
+            master: {
+                bg: '#2d1b4e',
+                text: '#e2e8f0', primary: '#a855f7', secondary: '#a855f7', tertiary: '#ec4899',
+                cardBg: 'rgba(88, 28, 135, 0.3)', cardBorder: 'rgba(168, 85, 247, 0.5)',
+                cardGlow: '0 0 20px rgba(168, 85, 247, 0.45)', icon: 'rgba(168, 85, 247, 0.3)',
+            },
+        };
+
+        // ============================================
+        // SEASON 4 (27 sprites). Variants follow one shared rule:
+        // the 6 standard variants, plus Quack on 5 specific sprites,
+        // except Mega-Man which is Base-only.
+        // ============================================
+        const S4_SPRITES = [
+            { name: 'Jonesy', color: '#E3A378' },
+            { name: 'Adventure', color: '#1B4D2E' },
+            { name: 'Bush', color: '#5B7F3A' },
             { name: 'Sonic', color: '#6495ed' },
-            { name: 'Tails', color: '#f4a460' },
-            { name: 'Shadow', color: '#5a5a5a' },
+            { name: 'Tails', color: '#ED7117' },
+            { name: 'Shadow', color: '#1C1C1C' },
             { name: '8-Bit', color: '#ff4500' },
-            { name: 'Jackrabbit', color: '#7ec850' },
-            { name: 'Crown', color: '#d4af37' },
-            { name: 'Killswitch', color: '#8b4513' },
+            { name: 'Jackrabbit', color: '#9FFF3D' },
+            { name: 'Crown', color: '#E0B400' },
+            { name: 'Killswitch', color: '#33FF4D' },
             { name: 'Klombo', color: '#ff69b4' },
-            { name: 'Mega-Man', color: '#4db8d4' },
-            { name: 'Overshield', color: '#2b5f8f' },
+            { name: 'Mega-Man', color: '#2F5FFF' },
+            { name: 'Overshield', color: '#00C2FF' },
             { name: 'Pond', color: '#22c55e' },
-            { name: 'X-Ray', color: '#d84040' },
-            { name: 'Onigiri', color: '#8b7355' },
-            { name: 'Storm Scout', color: '#a9a9a9' },
-            { name: 'Blinky', color: '#e41400' },
-            { name: 'Dumpster Dive', color: '#A9A9A9' },
-            { name: 'Birthday Cake', color: '#6B4423' },
-            { name: 'Crash Bandicoot', color: '#ea580c' },
-            { name: 'Morgana', color: '#2b2b2b' },
+            { name: 'X-Ray', color: '#F2F0E8' },
+            { name: 'Onigiri', color: '#3C5A42' },
+            { name: 'Storm Scout', color: '#6A5BAE' },
+            { name: 'Blinky', color: '#FF0000' },
+            { name: 'Dumpster Dive', color: '#7A7A7A' },
+            { name: 'Birthday Cake', color: '#3D2817' },
+            { name: 'Crash Bandicoot', color: '#E8900A' },
+            { name: 'Morgana', color: '#5E5B6B' },
             { name: 'Spooky', color: '#FF8C00' },
-            { name: 'Deer', color: '#8B7355' },
+            { name: 'Deer', color: '#5C3F26' },
             { name: 'Vampire', color: '#8B4789' },
             { name: 'Honey', color: '#f5a623' },
-            { name: 'One Wish Willow', color: '#6b4226' },
+            { name: 'One Wish Willow', color: '#7c6fd6' },
         ];
+
+        const S4_STANDARD_VARIANTS = ['Base', 'Gold', 'Cheat Master', 'Loot Hacker', 'Bounty Hunter', 'Trick or Treat'];
+        const S4_ALL_VARIANTS = [...S4_STANDARD_VARIANTS, 'Quack'];
+        const S4_QUACK_SPRITES = ['Jonesy', 'Adventure', 'Bush', 'Klombo', 'Spooky'];
+
+        const getS4VariantColor = (variant) => ({
+            Base: '#94a3b8', Gold: '#fbbf24', 'Cheat Master': '#39FF14', 'Loot Hacker': '#0099ff',
+            'Bounty Hunter': '#e91e63', 'Trick or Treat': '#FF8C00', Quack: '#a855f7',
+        }[variant] || '#94a3b8');
+
+        const getS4VariantsForSprite = (spriteName) => {
+            if (spriteName === 'Mega-Man') return ['Base'];
+            if (S4_QUACK_SPRITES.includes(spriteName)) return [...S4_STANDARD_VARIANTS, 'Quack'];
+            return S4_STANDARD_VARIANTS;
+        };
+
+        const S4_THEME = {
+            dark: {
+                bg: '#1a0f2e',
+                text: '#a8c8f0', primary: '#39FF14', secondary: '#00FFFF', tertiary: '#00FFFF',
+                cardBg: 'rgba(57, 255, 20, 0.08)', cardBorder: '#39FF14', cardGlow: 'none',
+                icon: 'rgba(57, 255, 20, 0.15)',
+            },
+            light: {
+                bg: '#e8f0f8',
+                text: '#0a1428', primary: '#22aa00', secondary: '#00BBDD', tertiary: '#00BBDD',
+                cardBg: 'rgba(34, 170, 0, 0.08)', cardBorder: '#22aa00', cardGlow: 'none',
+                icon: 'rgba(34, 170, 0, 0.12)',
+            },
+            master: {
+                bg: '#0f0515',
+                text: '#39FF14', primary: '#39FF14', secondary: '#00FFFF', tertiary: '#00FFFF',
+                cardBg: 'rgba(57, 255, 20, 0.15)', cardBorder: '#39FF14',
+                cardGlow: '0 0 20px rgba(57, 255, 20, 0.6)', icon: 'rgba(57, 255, 20, 0.3)',
+            },
+        };
+
+        // ============================================
+        // INFINITE (current season/home) — 10 new sprites, plus
+        // Water, Ghost, and Peeky Peely unvaulted from Season 3
+        // (reusing their Season 3 data as-is, not duplicated).
+        // ============================================
+        const INFINITE_NEW_SPRITES = [
+            { name: 'Burdie', color: '#F0D571' },
+            { name: 'Cammo', color: '#5A6B3D' },
+            { name: 'Dirk', color: '#2B2B35' },
+            { name: 'Durrry', color: '#E2995E' },
+            { name: 'Fin', color: '#6C5CE7' },
+            { name: 'Fixem', color: '#D46A1F' },
+            { name: 'Maddival', color: '#4A4A58' },
+            { name: 'Nox', color: '#3A3FA8' },
+            { name: 'Specks', color: '#9B7FD4' },
+            { name: 'Stitchup', color: '#7FD9D4' },
+        ];
+
+        const INFINITE_UNVAULTED_SPRITES = S3_SPRITES.filter(sp => sp.unvaulted).map(sp => ({ ...sp, unvaulted: true }));
+        const INFINITE_SPRITES = [...INFINITE_NEW_SPRITES, ...INFINITE_UNVAULTED_SPRITES];
+
+        const INFINITE_ALL_VARIANTS = ['Base', 'Infinite', 'Event', 'Gold', 'Gummy', 'Galaxy', 'Holofoil', 'Gem', 'Quack'];
+
+        const getInfiniteVariantColor = (variant) => {
+            const native = { Base: '#94a3b8', Infinite: '#E6179E', Event: '#22E0FF' };
+            return native[variant] || getS3VariantColor(variant);
+        };
+
+        const getInfiniteVariantsForSprite = (spriteName) => {
+            const unvaultedMatch = INFINITE_UNVAULTED_SPRITES.find(sp => sp.name === spriteName);
+            if (unvaultedMatch) return getS3VariantsForSprite(spriteName);
+            if (spriteName === 'Nox') return ['Base', 'Event', 'Infinite'];
+            return ['Base', 'Infinite'];
+        };
+
+        const INFINITE_THEME = {
+            dark: {
+                bg: 'linear-gradient(180deg, #06040F 0%, #10266B 55%, #2B0F5E 100%)',
+                text: '#EAF2FF', primary: '#2F6FFF', secondary: '#E6179E', tertiary: '#22E0FF',
+                cardBg: 'rgba(47,111,255,0.10)', cardBorder: '#2F6FFF', cardGlow: 'none',
+                icon: 'rgba(34,224,255,0.18)',
+            },
+            light: {
+                bg: 'linear-gradient(180deg, #EAF1FF 0%, #D7E0FA 55%, #E9D9F7 100%)',
+                text: '#0E1030', primary: '#1E54D8', secondary: '#C2168A', tertiary: '#0891A8',
+                cardBg: 'rgba(30,84,216,0.10)', cardBorder: '#1E54D8', cardGlow: 'none',
+                icon: 'rgba(8,145,168,0.18)',
+            },
+            master: {
+                bg: 'linear-gradient(180deg, #0C0420 0%, #1B0A3D 60%, #2A0A4A 100%)',
+                text: '#FBEBFF', primary: '#E6179E', secondary: '#E6179E', tertiary: '#22E0FF',
+                cardBg: 'rgba(230,23,158,0.16)', cardBorder: '#E6179E',
+                cardGlow: '0 0 20px rgba(230,23,158,0.55)', icon: 'rgba(230,23,158,0.25)',
+            },
+        };
+
+        // ============================================
+        // SEASON REGISTRY — one entry per selectable page. Each has
+        // its own roster, variant rules, variant colors, font, title
+        // gradient, and dark/light/master color sets. Unvaulted is a
+        // flag on individual sprite entries (see S3_SPRITES), not a
+        // season-level concept, so a season's own page and Infinite's
+        // "Unvaulted" section both read it off the same data.
+        // ============================================
+        const SEASONS = {
+            infinite: {
+                id: 'infinite', label: 'Infinite',
+                sprites: INFINITE_SPRITES,
+                ALL_VARIANTS: INFINITE_ALL_VARIANTS,
+                getVariantColor: getInfiniteVariantColor,
+                getVariantsForSprite: getInfiniteVariantsForSprite,
+                font: "'Orbitron', sans-serif",
+                titleGradient: 'linear-gradient(90deg, #22E0FF 0%, #2F6FFF 50%, #E6179E 100%)',
+                titleGlowRgb: '47,111,255',
+                canvasBg: '#10266B',
+                canvasTitleStops: [['#22E0FF', 0], ['#2F6FFF', 0.5], ['#E6179E', 1]],
+                theme: INFINITE_THEME,
+            },
+            s5: {
+                id: 's5', label: 'Treasure Hunters',
+                sprites: BASE_SPRITES,
+                ALL_VARIANTS: S5_ALL_VARIANTS,
+                getVariantColor: getS5VariantColor,
+                getVariantsForSprite: getS5VariantsForSprite,
+                font: "'Pirata One', cursive",
+                titleGradient: 'radial-gradient(ellipse at 50% 50%, #E8A317 0%, #C8102E 100%)',
+                titleGlowRgb: '232,163,23',
+                canvasBg: '#0B2E55',
+                canvasTitleStops: [['#E8A317', 0], ['#F6CE7A', 0.5], ['#C8102E', 1]],
+                theme: S5_THEME,
+            },
+            s4: {
+                id: 's4', label: 'Override',
+                sprites: S4_SPRITES,
+                ALL_VARIANTS: S4_ALL_VARIANTS,
+                getVariantColor: getS4VariantColor,
+                getVariantsForSprite: getS4VariantsForSprite,
+                font: "'Share Tech Mono', monospace",
+                titleGradient: 'radial-gradient(ellipse at 50% 50%, #39FF14 45%, #22BB00 100%)',
+                titleGlowRgb: '57,255,20',
+                canvasBg: '#1a0f2e',
+                canvasTitleStops: [['#22BB00', 0], ['#39FF14', 0.5], ['#00FFFF', 1]],
+                theme: S4_THEME,
+            },
+            s3: {
+                id: 's3', label: 'Runners',
+                sprites: S3_SPRITES,
+                ALL_VARIANTS: S3_ALL_VARIANTS,
+                getVariantColor: getS3VariantColor,
+                getVariantsForSprite: getS3VariantsForSprite,
+                font: "'Anton', sans-serif",
+                titleGradient: 'linear-gradient(90deg, #06b6d4 0%, #a855f7 50%, #ec4899 100%)',
+                titleGlowRgb: '168,85,247',
+                canvasBg: '#0f172a',
+                canvasTitleStops: [['#06b6d4', 0], ['#a855f7', 0.5], ['#ec4899', 1]],
+                theme: S3_THEME,
+            },
+        };
+        const SEASON_ORDER = ['infinite', 's5', 's4', 's3'];
 
         const VARIANT_FILE_SUFFIX = {
             Base: 'base',
             Fortune: 'fortune',
             Gold: 'gold',
             Cursed: 'cursed',
+            Holofoil: 'holo',
             'Cheat Master': 'cheat-master',
             'Loot Hacker': 'loot-hacker',
             'Bounty Hunter': 'reaper',
@@ -206,7 +440,11 @@
                 'Wayfinder': 'Wayfinder', 'Kelper': 'Kelper', 'Sweet Dream': 'Sweet-Dream',
                 'Squiplash': 'Squiplash', "Lil' Uzi Vert Jr.": 'Uzi', 'Mini Miku': 'Miku',
                 'Sir Oscar the Second': 'Sir-Oscar-II', 'Zee': 'Zee',
-                // Archived sprites (Garden, currently disabled)
+                // Infinite season — brand new sprites
+                'Burdie': 'Burdie', 'Cammo': 'Cammo', 'Dirk': 'Dirk', 'Durrry': 'Durrry',
+                'Fin': 'Fin', 'Fixem': 'Fixem', 'Maddival': 'Maddival', 'Nox': 'Nox',
+                'Specks': 'Specks', 'Stitchup': 'Stitchup',
+                // Season 3 + Season 4 (archived; also used by Season 3/4 pages directly)
                 'Jackrabbit': 'Jackrabbit', 'Shadow': 'Shadow', 'Bush': 'Bush',
                 'Tails': 'Tails', 'Killswitch': 'Killswitch', 'Adventure': 'Adventure',
                 'Klombo': 'Klombo', 'Jonesy': 'Jonesy', 'Sonic': 'Sonic',
@@ -275,8 +513,17 @@
             );
         };
 
-        const Gem = ({ size = 10, color = '#D9CFB8', mastered = false, dim = false, tertiary = '#1B9C85', title = '' }) => {
+        const Gem = ({ size = 10, color = '#D9CFB8', mastered = false, dim = false, tertiary = '#1B9C85', title = '', shape = 'dot' }) => {
             const s = size;
+            if (shape !== 'gem') {
+                return (
+                    <svg width={s * 2} height={s * 2} viewBox={`${-s} ${-s} ${s * 2} ${s * 2}`} style={{ flexShrink: 0, opacity: dim ? 0.3 : 1 }}>
+                        <title>{title}</title>
+                        {mastered && <circle cx="0" cy="0" r={s * 0.86} fill="none" stroke={tertiary} strokeWidth={s * 0.22} />}
+                        <circle cx="0" cy="0" r={s * 0.62} fill={color} />
+                    </svg>
+                );
+            }
             const scale = s / 28;
             const body = `0,${-28 * scale} ${22 * scale},${-8 * scale} ${14 * scale},${28 * scale} ${-14 * scale},${28 * scale} ${-22 * scale},${-8 * scale}`;
             const facet = `0,${-28 * scale} ${22 * scale},${-8 * scale} 0,${-2 * scale} ${-22 * scale},${-8 * scale}`;
@@ -340,6 +587,10 @@
             const [rouletteResult, setRouletteResult] = useState(null);
             const [garden, setGarden] = useState(false);
             const [gardenScatterItems, setGardenScatterItems] = useState([]);
+            const [currentSeason, setCurrentSeason] = useState(() => {
+                const saved = localStorage.getItem('season');
+                return (saved && SEASONS[saved]) ? saved : 'infinite';
+            });
             const rouletteTimeoutRef = useRef(null);
             const [frozenPositions, setFrozenPositions] = useState({});
             const stageRef = useRef(null);
@@ -384,8 +635,22 @@
             useEffect(() => { localStorage.setItem('filtersExpanded', JSON.stringify(filtersExpanded)); }, [filtersExpanded]);
             useEffect(() => { localStorage.setItem('rollHistory', JSON.stringify(rollHistory)); }, [rollHistory]);
             useEffect(() => { localStorage.setItem('glitchOn', JSON.stringify(glitchOn)); }, [glitchOn]);
+            useEffect(() => { localStorage.setItem('season', currentSeason); }, [currentSeason]);
+            useEffect(() => {
+                setFilterCollectedMode('all');
+                setFilterMasteredMode('all');
+                setFilterVariants([]);
+                setFilterExcludedVariants([]);
+                setSearchQuery('');
+            }, [currentSeason]);
 
-            let tot = 0;
+            const activeSeason = SEASONS[currentSeason];
+            const variantShape = activeSeason.id === 's5' ? 'gem' : 'dot';
+            const sprites = activeSeason.sprites;
+            const ALL_VARIANTS = activeSeason.ALL_VARIANTS;
+            const getVariantColor = activeSeason.getVariantColor;
+            const getVariantsForSprite = activeSeason.getVariantsForSprite;
+            const tot = sprites.reduce((acc, sp) => acc + getVariantsForSprite(sp.name).length, 0);
             const col = collected.filter(id => {
                 const { name } = splitId(id);
                 return sprites.some(sp => sp.name === name);
@@ -413,41 +678,11 @@
                 }
             }, [col, tot, masterCollectorActive]);
 
-            const getDarkModeColors = () => ({
-                bg: 'linear-gradient(180deg, #123A66 0%, #0B2E55 45%, #061B38 100%)',
-                text: '#EAF3FF',
-                primary: '#E8A317',
-                secondary: '#1B9C85',
-                tertiary: '#1B9C85',
-                cardBg: 'rgba(232, 163, 23, 0.10)',
-                cardBorder: '#E8A317',
-                cardGlow: 'none',
-                icon: 'rgba(232, 163, 23, 0.16)',
-            });
+            const getDarkModeColors = () => activeSeason.theme.dark;
 
-            const getLightModeColors = () => ({
-                bg: 'linear-gradient(180deg, #CFE8FB 0%, #8EC6F0 55%, #4E95D1 100%)',
-                text: '#0a1428',
-                primary: '#C98A0A',
-                secondary: '#15806D',
-                tertiary: '#15806D',
-                cardBg: 'rgba(201, 138, 10, 0.12)',
-                cardBorder: '#C98A0A',
-                cardGlow: 'none',
-                icon: 'rgba(201, 138, 10, 0.16)',
-            });
+            const getLightModeColors = () => activeSeason.theme.light;
 
-            const getMasterModeColors = () => ({
-                bg: 'linear-gradient(180deg, #0A2440 0%, #06192F 55%, #030D1C 100%)',
-                text: '#F6CE7A',
-                primary: '#E8A317',
-                secondary: '#1B9C85',
-                tertiary: '#1B9C85',
-                cardBg: 'rgba(232, 163, 23, 0.15)',
-                cardBorder: '#E8A317',
-                cardGlow: '0 0 20px rgba(232, 163, 23, 0.6)',
-                icon: 'rgba(232, 163, 23, 0.3)',
-            });
+            const getMasterModeColors = () => activeSeason.theme.master;
 
             const getGardenColorsDark = () => ({
                 bg: '#3f4d44',
@@ -516,30 +751,13 @@
                                 const isMastered = masteredStatus && masteredStatus[idx];
                                 const variantColor = getVariantColor(variant);
                                 return (
-                                    <Gem key={variant} title={variant} size={9} color={variantColor} mastered={isMastered} dim={!(fullOpacity || isCollected)} tertiary={tertiary} />
+                                    <Gem key={variant} title={variant} size={9} color={variantColor} mastered={isMastered} dim={!(fullOpacity || isCollected)} tertiary={tertiary} shape={variantShape} />
                                 );
                             })}
                         </div>
                     </div>
                 );
             };
-
-            const ALL_VARIANTS = ['Base', 'Gold', 'Fortune', 'Cursed'];
-
-            const getVariantColor = (variant) => {
-                if (variant === 'Fortune') return '#C8102E';
-                if (variant === 'Gold') return '#D4A017';
-                if (variant === 'Cursed') return '#6A3FA0';
-                return '#D9CFB8';
-            };
-
-            const getVariantsForSprite = (spriteName) => {
-                const baseOnly = ['Transponder Snail', 'Sweet Dream', 'Zee'];
-                if (baseOnly.includes(spriteName)) return ['Base'];
-                return ALL_VARIANTS;
-            };
-
-            tot = sprites.reduce((acc, sp) => acc + getVariantsForSprite(sp.name).length, 0);
 
             const matchesFilters = (variant, isCollected, isMastered) => {
                 if (filterExcludedVariants.includes(variant)) return false;
@@ -561,7 +779,7 @@
                         const label = format === 'percentage' ? `${t > 0 ? Math.round((n / t) * 100) : 0}%` : `${n}/${t}`;
                         return (
                             <div key={v} style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.65rem', fontWeight: 700, background: cardBg, border: `1px solid ${cardBorder}`, borderRadius: '999px', padding: '0.15rem 0.45rem' }}>
-                                <Gem size={7} color={getVariantColor(v)} />
+                                <Gem size={7} color={getVariantColor(v)} shape={variantShape} />
                                 <span>{label}</span>
                             </div>
                         );
@@ -672,15 +890,16 @@
                     void captureRef.current.offsetHeight;
 
                     const gridCanvas = await window.html2canvas(captureRef.current, {
-                        backgroundColor: typeof bg === 'string' && !bg.includes('gradient') ? bg : '#0B2E55',
+                        backgroundColor: typeof bg === 'string' && !bg.includes('gradient') ? bg : activeSeason.canvasBg,
                         scale: 2,
                         useCORS: true,
                         logging: false
                     });
 
+                    const seasonFontFamily = (activeSeason.font.match(/'([^']+)'/) || [, 'Pirata One'])[1];
                     const titleHeight = Math.round(gridCanvas.width / (shareMode === 'filtered' ? 4.3 : 5.2));
                     const titleFontSize = Math.round(gridCanvas.width / 10.5);
-                    const titleFont = `400 ${titleFontSize}px "Pirata One"`;
+                    const titleFont = `400 ${titleFontSize}px "${seasonFontFamily}"`;
                     const subtitleFontSize = Math.round(gridCanvas.width / 30);
                     const subtitleFont = `600 ${subtitleFontSize}px -apple-system, sans-serif`;
                     try { await document.fonts.load(titleFont); } catch (err) {}
@@ -689,13 +908,11 @@
                     finalCanvas.width = gridCanvas.width;
                     finalCanvas.height = gridCanvas.height + titleHeight;
                     const ctx = finalCanvas.getContext('2d');
-                    ctx.fillStyle = '#0B2E55';
+                    ctx.fillStyle = activeSeason.canvasBg;
                     ctx.fillRect(0, 0, finalCanvas.width, finalCanvas.height);
 
                     const gradient = ctx.createLinearGradient(0, 0, finalCanvas.width, 0);
-                    gradient.addColorStop(0, '#E8A317');
-                    gradient.addColorStop(0.5, '#F6CE7A');
-                    gradient.addColorStop(1, '#C8102E');
+                    activeSeason.canvasTitleStops.forEach(([color, pos]) => gradient.addColorStop(pos, color));
                     ctx.fillStyle = gradient;
                     ctx.font = titleFont;
                     ctx.textAlign = 'center';
@@ -1059,7 +1276,7 @@
                             <div style={{
                                 position: 'absolute',
                                 inset: '-55% -18%',
-                                background: 'radial-gradient(ellipse closest-side at center, rgba(232,163,23,0.4) 0%, rgba(232,163,23,0) 100%)',
+                                background: `radial-gradient(ellipse closest-side at center, rgba(${activeSeason.titleGlowRgb},0.4) 0%, rgba(${activeSeason.titleGlowRgb},0) 100%)`,
                                 zIndex: 0,
                                 pointerEvents: 'none'
                             }} />
@@ -1067,8 +1284,8 @@
                         <span style={{
                             position: 'relative',
                             zIndex: 1,
-                            color: '#E8A317',
-                            background: 'radial-gradient(ellipse at 50% 50%, #E8A317 0%, #C8102E 100%)',
+                            color: primary,
+                            background: activeSeason.titleGradient,
                             backgroundClip: 'text',
                             WebkitBackgroundClip: 'text',
                             WebkitTextFillColor: 'transparent',
@@ -1124,7 +1341,7 @@
                         </div>
                     </div>
 
-                    <GlitchTitle style={{ fontFamily: "'Pirata One', cursive", fontSize: '2.4rem', fontWeight: 400, letterSpacing: '0.02em', margin: '0 0 0.15rem 0', flexShrink: 0, textTransform: 'uppercase' }}>
+                    <GlitchTitle style={{ fontFamily: activeSeason.font, fontSize: '2.4rem', fontWeight: 400, letterSpacing: '0.02em', margin: '0 0 0.15rem 0', flexShrink: 0, textTransform: 'uppercase' }}>
                         Sprite Roulette
                     </GlitchTitle>
                     <div style={{ opacity: 0.7, marginBottom: '1.25rem', fontSize: '0.9rem', flexShrink: 0 }}>{pool.length} sprite{pool.length === 1 ? '' : 's'} in the pool{hasActiveFilters ? ' (filtered)' : ''}</div>
@@ -1309,7 +1526,7 @@
                     </button>
 
                     <div style={{ flexShrink: 0, margin: '1rem 0 0.75rem 0', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.3rem' }}>
-                        <GlitchTitle style={{ fontFamily: "'Pirata One', cursive", fontSize: '2rem', fontWeight: 400, letterSpacing: '0.02em', textTransform: 'uppercase' }}>
+                        <GlitchTitle style={{ fontFamily: activeSeason.font, fontSize: '2rem', fontWeight: 400, letterSpacing: '0.02em', textTransform: 'uppercase' }}>
                             MY SPRITE VAULT
                         </GlitchTitle>
                         {shareMode === 'filtered' && (
@@ -1353,6 +1570,24 @@
                 {showMasterCollectorPopup && <MasterCollectorPopup onClose={() => setShowMasterCollectorPopup(false)} onEnable={() => setMasterCollectorActive(true)} />}
                 {showResetConfirm && <ResetConfirmPopup onClose={() => setShowResetConfirm(false)} onConfirm={resetCollection} />}
                 <div style={{ width: '100%', maxWidth: '1280px', margin: '0 auto', padding: '0 2rem' }}>
+                    <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1.5rem' }}>
+                        {SEASON_ORDER.map(key => (
+                            <button
+                                key={key}
+                                onClick={() => setCurrentSeason(key)}
+                                style={{
+                                    padding: '0.5rem 1.1rem', borderRadius: '999px', cursor: 'pointer',
+                                    border: `1.5px solid ${currentSeason === key ? primary : cardBorder}`,
+                                    background: currentSeason === key ? primary : 'transparent',
+                                    color: currentSeason === key ? '#0f0515' : text,
+                                    fontWeight: 'bold', fontSize: '0.85rem', whiteSpace: 'nowrap'
+                                }}
+                            >
+                                {SEASONS[key].label}
+                            </button>
+                        ))}
+                    </div>
+
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '2rem' }}>
                         <div />
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', alignItems: 'flex-end' }}>
@@ -1405,7 +1640,7 @@
                                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1rem' }}>
                                     {ALL_VARIANTS.map(v => (
                                         <div key={v} style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', background: 'rgba(0,0,0,0.15)', border: `1px solid ${cardBorder}`, borderRadius: '999px', padding: '0.35rem 0.7rem' }}>
-                                            <Gem size={10} color={getVariantColor(v)} />
+                                            <Gem size={10} color={getVariantColor(v)} shape={variantShape} />
                                             <span style={{ fontSize: '0.8rem', fontWeight: 600 }}>{v}</span>
                                         </div>
                                     ))}
@@ -1415,14 +1650,17 @@
                                     <span style={{ fontWeight: 700 }}>Faded</span> = uncollected &nbsp;•&nbsp;
                                     <span style={{ fontWeight: 700, color: tertiary }}>{tertiary === '#1B9C85' ? 'Teal' : 'Colored'} ring</span> = mastered &nbsp;•&nbsp;
                                     <span style={{ fontWeight: 700 }}>Hatched</span> = doesn't apply right now
+                                    {sprites.some(sp => sp.unvaulted) && (
+                                        <>&nbsp;•&nbsp;<span style={{ fontWeight: 700, color: '#FF6A00' }}>Hot orange outline</span> = unvaulted</>
+                                    )}
                                 </div>
                             </div>
                         )}
                     </div>
 
                     <div style={{ margin: '2rem 0 1.5rem 0', textAlign: 'center' }}>
-                        <GlitchTitle glow style={{ fontFamily: "'Pirata One', cursive", fontSize: '3rem', fontWeight: 400, letterSpacing: '0.02em', textTransform: 'uppercase' }}>
-                            {isMasterCollector ? 'MASTER COLLECTOR' : 'SPRITE COLLECTION'}
+                        <GlitchTitle glow style={{ fontFamily: activeSeason.font, fontSize: '3rem', fontWeight: 400, letterSpacing: '0.02em', textTransform: 'uppercase' }}>
+                            {isMasterCollector ? 'MASTER COLLECTOR' : activeSeason.label.toUpperCase()}
                         </GlitchTitle>
                     </div>
                     
@@ -1575,7 +1813,7 @@
                                                     textDecoration: isExcluded ? 'line-through' : 'none'
                                                 }}
                                             >
-                                                <Gem size={9} color={getVariantColor(v)} />
+                                                <Gem size={9} color={getVariantColor(v)} shape={variantShape} />
                                                 {v}
                                             </button>
                                         );
@@ -1587,14 +1825,22 @@
 
                     {listView ? (
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                            {sprites.map(sp => {
+                            {sprites.map((sp, spIdx) => {
                                 const spriteVariants = getVariantsForSprite(sp.name);
                                 const m = spriteVariants.filter(vv => mastered.includes(sp.name + '-' + vv)).length;
                                 const allMastered = spriteVariants.length > 0 && m === spriteVariants.length;
                                 const anyVariantMatches = spriteVariants.some(vv => matchesFilters(vv, collected.includes(sp.name + '-' + vv), mastered.includes(sp.name + '-' + vv)));
                                 if (!anyVariantMatches || !matchesSearch(sp.name)) return null;
+                                const showUnvaultedHeader = activeSeason.id === 'infinite' && sp.unvaulted && !sprites.slice(0, spIdx).some(s2 => s2.unvaulted);
                                 return (
-                                    <div key={sp.name} style={{ background: cardBg, padding: '0.4rem 0.6rem', borderRadius: '0.6rem', border: allMastered ? `2px solid ${tertiary}` : `1px solid ${cardBorder}`, display: 'flex', alignItems: 'center', gap: '0.6rem', boxShadow: isMasterCollector ? cardGlow : 'none' }}>
+                                    <React.Fragment key={sp.name}>
+                                        {showUnvaultedHeader && (
+                                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', margin: '1rem 0 0.25rem 0' }}>
+                                                <span style={{ color: '#FF6A00', fontWeight: 900, fontSize: '0.85rem', letterSpacing: '0.04em', textTransform: 'uppercase' }}>⚡ Unvaulted</span>
+                                                <div style={{ flex: 1, height: '1px', background: '#FF6A00', opacity: 0.4 }} />
+                                            </div>
+                                        )}
+                                    <div style={{ background: cardBg, padding: '0.4rem 0.6rem', borderRadius: '0.6rem', border: allMastered ? `2px solid ${tertiary}` : (sp.unvaulted ? '2px solid #FF6A00' : `1px solid ${cardBorder}`), display: 'flex', alignItems: 'center', gap: '0.6rem', boxShadow: isMasterCollector ? cardGlow : 'none' }}>
                                         <div style={{ width: '38px', height: '38px', borderRadius: '0.4rem', overflow: 'hidden', flexShrink: 0, background: 'rgba(0,0,0,0.1)' }}>
                                             <img
                                                 src={getImagePath(sp.name, 'Base')}
@@ -1605,8 +1851,9 @@
                                             />
                                         </div>
                                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', width: '100px', flexShrink: 0 }}>
-                                            <Gem size={7} color={sp.color} />
+                                            <Gem size={7} color={sp.color} shape={variantShape} />
                                             <span title={sp.name} style={{ fontSize: '0.72rem', fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{sp.name}</span>
+                                            {sp.unvaulted && <span style={{ fontSize: '0.55rem', fontWeight: 900, color: '#FF6A00', border: '1px solid #FF6A00', borderRadius: '4px', padding: '0 3px', flexShrink: 0 }}>UV</span>}
                                         </div>
                                         <div style={{ flex: 1, display: 'flex', height: '28px', borderRadius: '0.4rem', overflow: 'hidden', border: `1px solid ${cardBorder}` }}>
                                             {getVariantsForSprite(sp.name).map((variant, i) => {
@@ -1675,12 +1922,13 @@
                                             })}
                                         </div>
                                     </div>
+                                    </React.Fragment>
                                 );
                             })}
                         </div>
                     ) : (
                     <div style={{ display: 'grid', gridTemplateColumns: compactView ? 'repeat(auto-fill, minmax(170px, 1fr))' : 'repeat(auto-fill, minmax(300px, 1fr))', gap: compactView ? '0.75rem' : '1.5rem' }}>
-                        {sprites.map(sp => {
+                        {sprites.map((sp, spIdx) => {
                             const spriteVariants = getVariantsForSprite(sp.name);
                             const c = spriteVariants.filter(vv => collected.includes(sp.name + '-' + vv)).length;
                             const m = spriteVariants.filter(vv => mastered.includes(sp.name + '-' + vv)).length;
@@ -1692,12 +1940,21 @@
                             if (allMastered) cardShadows.push(`0 0 16px ${tertiary}99`);
                             const anyVariantMatches = spriteVariants.some(vv => matchesFilters(vv, collected.includes(sp.name + '-' + vv), mastered.includes(sp.name + '-' + vv)));
                             if (!anyVariantMatches || !matchesSearch(sp.name)) return null;
+                            const showUnvaultedHeader = activeSeason.id === 'infinite' && sp.unvaulted && !sprites.slice(0, spIdx).some(s2 => s2.unvaulted);
                             return (
-                                <div key={sp.name} style={{ background: cardBg, padding: compactView ? '0.75rem' : '1.5rem', borderRadius: '0.75rem', border: allMastered ? `2px solid ${tertiary}` : `1px solid ${cardBorder}`, position: 'relative', boxShadow: cardShadows.length > 0 ? cardShadows.join(', ') : 'none' }}>
+                                <React.Fragment key={sp.name}>
+                                {showUnvaultedHeader && (
+                                    <div style={{ gridColumn: '1 / -1', display: 'flex', alignItems: 'center', gap: '0.6rem', margin: '0.5rem 0' }}>
+                                        <span style={{ color: '#FF6A00', fontWeight: 900, fontSize: '0.95rem', letterSpacing: '0.04em', textTransform: 'uppercase' }}>⚡ Unvaulted</span>
+                                        <div style={{ flex: 1, height: '1px', background: '#FF6A00', opacity: 0.4 }} />
+                                    </div>
+                                )}
+                                <div style={{ background: cardBg, padding: compactView ? '0.75rem' : '1.5rem', borderRadius: '0.75rem', border: allMastered ? `2px solid ${tertiary}` : (sp.unvaulted ? '2px solid #FF6A00' : `1px solid ${cardBorder}`), position: 'relative', boxShadow: cardShadows.length > 0 ? cardShadows.join(', ') : 'none' }}>
                                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: compactView ? '0.5rem' : '1rem' }}>
                                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', minWidth: 0, fontSize: compactView ? '0.85rem' : '1.125rem', fontWeight: 700 }}>
-                                            <Gem size={compactView ? 7 : 9} color={sp.color} />
+                                            <Gem size={compactView ? 7 : 9} color={sp.color} shape={variantShape} />
                                             <span style={{ overflowWrap: 'break-word' }}>{sp.name}</span>
+                                            {sp.unvaulted && <span style={{ fontSize: '0.6rem', fontWeight: 900, color: '#FF6A00', border: '1px solid #FF6A00', borderRadius: '4px', padding: '1px 4px', flexShrink: 0 }}>UNVAULTED</span>}
                                         </div>
                                         <div style={{
                                             width: compactView ? '24px' : '32px', height: compactView ? '24px' : '32px',
@@ -1764,6 +2021,7 @@
                                         })}
                                     </div>
                                 </div>
+                                </React.Fragment>
                             );
                         })}
                     </div>
