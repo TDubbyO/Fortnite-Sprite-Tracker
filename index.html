@@ -333,7 +333,6 @@
             const unvaultedMatch = INFINITE_UNVAULTED_SPRITES.find(sp => sp.name === spriteName);
             if (unvaultedMatch) return getS3VariantsForSprite(spriteName);
             if (spriteName === 'Nox') return ['Base', 'Event', 'Infinite'];
-            if (spriteName === 'Pepp') return ['Base']; // only the Base variant image exists so far
             return ['Base', 'Infinite'];
         };
 
