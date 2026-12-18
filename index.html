@@ -179,14 +179,14 @@
             { name: 'King', color: '#7c3aed', variants: ['Base', 'Galaxy', 'Gold', 'Gummy', 'Holofoil'] },
             { name: 'Burnt Peanut', color: '#A67C52', variants: ['Base'] },
             { name: 'Vini Jr.', color: '#B5DC1E', variants: ['Base'] },
-            { name: 'Zero Point', color: '#c026d3', variants: ['Base', 'Cube', 'Galaxy', 'Gem', 'Gold', 'Gummy', 'Holofoil', 'Quack'] },
+            { name: 'Zero Point', color: '#c026d3', variants: ['Base', 'Cube', 'Galaxy', 'Gem', 'Gold', 'Gummy', 'Holofoil', 'Quack'], unvaulted: true },
             { name: 'Fishy', color: '#D9650F', variants: ['Base', 'Cube', 'Galaxy', 'Gold', 'Gummy'] },
             { name: 'Striker', color: '#000000', variants: ['Base', 'Galaxy', 'Gold', 'Gummy', 'Holofoil'] },
-            { name: 'Aura', color: '#a3a3a3', variants: ['Base', 'Galaxy', 'Gem', 'Gold', 'Gummy'] },
+            { name: 'Aura', color: '#a3a3a3', variants: ['Base', 'Galaxy', 'Gem', 'Gold', 'Gummy'], unvaulted: true },
             { name: 'Boss', color: '#A60000', variants: ['Base', 'Cube', 'Galaxy', 'Gold', 'Gummy'] },
             { name: 'Grim', color: '#475569', variants: ['Base', 'Cube', 'Galaxy', 'Gem', 'Gold', 'Gummy', 'Holofoil'] },
-            { name: 'Air', color: '#EAF4F8', variants: ['Base', 'Galaxy', 'Gold', 'Gummy', 'Holofoil'] },
-            { name: 'Seven', color: '#617a93', variants: ['Base', 'Galaxy', 'Gold', 'Gummy', 'Holofoil'] },
+            { name: 'Air', color: '#EAF4F8', variants: ['Base', 'Galaxy', 'Gold', 'Gummy', 'Holofoil'], unvaulted: true },
+            { name: 'Seven', color: '#617a93', variants: ['Base', 'Galaxy', 'Gold', 'Gummy', 'Holofoil'], unvaulted: true },
             { name: 'Pollo', color: '#EAC700', variants: ['Base'] },
             { name: 'Ironmouse', color: '#fda4af', variants: ['Base'] },
             { name: "Lootin' Llama", color: '#ec4899', variants: ['Base', 'Galaxy', 'Gem', 'Gold', 'Gummy'] },
@@ -303,20 +303,24 @@
         // (reusing their Season 3 data as-is, not duplicated).
         // ============================================
         const INFINITE_NEW_SPRITES = [
-            { name: 'Burdie', color: '#F0D571' },
-            { name: 'Cammo', color: '#5A6B3D' },
-            { name: 'Dirk', color: '#2B2B35' },
-            { name: 'Durrry', color: '#E2995E' },
-            { name: 'Fin', color: '#6C5CE7' },
-            { name: 'Fixem', color: '#D46A1F' },
-            { name: 'Maddival', color: '#4A4A58' },
             { name: 'Nox', color: '#3A3FA8' },
             { name: 'Specks', color: '#9B7FD4' },
             { name: 'Stitchup', color: '#7FD9D4' },
+            { name: 'Fixem', color: '#D46A1F' },
+            { name: 'Burdie', color: '#F0D571' },
+            { name: 'Maddival', color: '#4A4A58' },
+            { name: 'Durrry', color: '#E2995E' },
+            { name: 'Cammo', color: '#5A6B3D' },
+            { name: 'Dirk', color: '#2B2B35' },
+            { name: 'Pepp', color: '#E34A14' },
+        ];
+
+        const INFINITE_SECRET_SPRITES = [
+            { name: 'Fin', color: '#6C5CE7' },
         ];
 
         const INFINITE_UNVAULTED_SPRITES = S3_SPRITES.filter(sp => sp.unvaulted).map(sp => ({ ...sp, unvaulted: true }));
-        const INFINITE_SPRITES = [...INFINITE_NEW_SPRITES, ...INFINITE_UNVAULTED_SPRITES];
+        const INFINITE_SPRITES = [...INFINITE_NEW_SPRITES, ...INFINITE_UNVAULTED_SPRITES, ...INFINITE_SECRET_SPRITES];
 
         const INFINITE_ALL_VARIANTS = ['Base', 'Infinite', 'Event', 'Gold', 'Gummy', 'Galaxy', 'Holofoil', 'Gem', 'Quack'];
 
@@ -329,6 +333,7 @@
             const unvaultedMatch = INFINITE_UNVAULTED_SPRITES.find(sp => sp.name === spriteName);
             if (unvaultedMatch) return getS3VariantsForSprite(spriteName);
             if (spriteName === 'Nox') return ['Base', 'Event', 'Infinite'];
+            if (spriteName === 'Pepp') return ['Base']; // only the Base variant image exists so far
             return ['Base', 'Infinite'];
         };
 
@@ -443,7 +448,7 @@
                 // Infinite season — brand new sprites
                 'Burdie': 'Burdie', 'Cammo': 'Cammo', 'Dirk': 'Dirk', 'Durrry': 'Durrry',
                 'Fin': 'Fin', 'Fixem': 'Fixem', 'Maddival': 'Maddival', 'Nox': 'Nox',
-                'Specks': 'Specks', 'Stitchup': 'Stitchup',
+                'Specks': 'Specks', 'Stitchup': 'Stitchup', 'Pepp': 'Pepp',
                 // Season 3 + Season 4 (archived; also used by Season 3/4 pages directly)
                 'Jackrabbit': 'Jackrabbit', 'Shadow': 'Shadow', 'Bush': 'Bush',
                 'Tails': 'Tails', 'Killswitch': 'Killswitch', 'Adventure': 'Adventure',
