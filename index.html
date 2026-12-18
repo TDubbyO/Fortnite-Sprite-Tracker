@@ -312,27 +312,43 @@
             { name: 'Durrry', color: '#E2995E' },
             { name: 'Cammo', color: '#5A6B3D' },
             { name: 'Dirk', color: '#2B2B35' },
-            { name: 'Pepp', color: '#E34A14' },
-        ];
-
-        const INFINITE_SECRET_SPRITES = [
             { name: 'Fin', color: '#6C5CE7' },
+            { name: 'Pepp', color: '#E34A14' },
+            { name: 'Chiri', color: '#4DC9C8' },
+            { name: 'Snowbud', color: '#D2ECF8' },
+            { name: 'Glitch', color: '#C25FC0' }, // tentative - Glitch's art genuinely cycles through teal/pink/purple, confirm with Travis
         ];
 
         const INFINITE_UNVAULTED_SPRITES = S3_SPRITES.filter(sp => sp.unvaulted).map(sp => ({ ...sp, unvaulted: true }));
-        const INFINITE_SPRITES = [...INFINITE_NEW_SPRITES, ...INFINITE_UNVAULTED_SPRITES, ...INFINITE_SECRET_SPRITES];
+        const INFINITE_SPRITES = [...INFINITE_NEW_SPRITES, ...INFINITE_UNVAULTED_SPRITES];
 
         const INFINITE_ALL_VARIANTS = ['Base', 'Infinite', 'Event', 'Gold', 'Gummy', 'Galaxy', 'Holofoil', 'Gem', 'Quack'];
 
         const getInfiniteVariantColor = (variant) => {
-            const native = { Base: '#94a3b8', Infinite: '#E6179E', Event: '#22E0FF' };
+            const native = { Base: '#94a3b8', Infinite: '#E6179E', Event: '#22E0FF', Frozen: '#8ED8F8' };
             return native[variant] || getS3VariantColor(variant);
         };
 
         const getInfiniteVariantsForSprite = (spriteName) => {
             const unvaultedMatch = INFINITE_UNVAULTED_SPRITES.find(sp => sp.name === spriteName);
             if (unvaultedMatch) return getS3VariantsForSprite(spriteName);
-            if (spriteName === 'Nox') return ['Base', 'Event', 'Infinite'];
+            if (spriteName === 'Nox') return ['Base', 'Event', 'Infinite', 'Frozen'];
+            // Frozen variant images are already saved to Desktop/Gaming/Sprites/Infinite for
+            // the sprites below, pre-fetched ahead of their release. Not yet enabled here --
+            // uncomment the matching line once a sprite's Frozen variant actually goes live.
+            // if (spriteName === 'Specks') return ['Base', 'Infinite', 'Frozen'];
+            // if (spriteName === 'Stitchup') return ['Base', 'Infinite', 'Frozen'];
+            // if (spriteName === 'Fixem') return ['Base', 'Infinite', 'Frozen'];
+            // if (spriteName === 'Burdie') return ['Base', 'Infinite', 'Frozen'];
+            // if (spriteName === 'Maddival') return ['Base', 'Infinite', 'Frozen'];
+            // if (spriteName === 'Durrry') return ['Base', 'Infinite', 'Frozen'];
+            // if (spriteName === 'Cammo') return ['Base', 'Infinite', 'Frozen'];
+            // if (spriteName === 'Dirk') return ['Base', 'Infinite', 'Frozen'];
+            // if (spriteName === 'Fin') return ['Base', 'Infinite', 'Frozen'];
+            // if (spriteName === 'Pepp') return ['Base', 'Infinite', 'Frozen'];
+            // if (spriteName === 'Chiri') return ['Base', 'Infinite', 'Frozen'];
+            // if (spriteName === 'Snowbud') return ['Base', 'Infinite', 'Frozen'];
+            // if (spriteName === 'Glitch') return ['Base', 'Infinite', 'Frozen'];
             return ['Base', 'Infinite'];
         };
 
@@ -448,6 +464,7 @@
                 'Burdie': 'Burdie', 'Cammo': 'Cammo', 'Dirk': 'Dirk', 'Durrry': 'Durrry',
                 'Fin': 'Fin', 'Fixem': 'Fixem', 'Maddival': 'Maddival', 'Nox': 'Nox',
                 'Specks': 'Specks', 'Stitchup': 'Stitchup', 'Pepp': 'Pepp',
+                'Chiri': 'Chiri', 'Snowbud': 'Snowbud', 'Glitch': 'Glitch',
                 // Season 3 + Season 4 (archived; also used by Season 3/4 pages directly)
                 'Jackrabbit': 'Jackrabbit', 'Shadow': 'Shadow', 'Bush': 'Bush',
                 'Tails': 'Tails', 'Killswitch': 'Killswitch', 'Adventure': 'Adventure',
