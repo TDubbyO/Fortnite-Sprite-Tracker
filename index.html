@@ -333,22 +333,13 @@
             const unvaultedMatch = INFINITE_UNVAULTED_SPRITES.find(sp => sp.name === spriteName);
             if (unvaultedMatch) return getS3VariantsForSprite(spriteName);
             if (spriteName === 'Nox') return ['Base', 'Event', 'Infinite', 'Frozen'];
-            // Frozen variant images are already saved to Desktop/Gaming/Sprites/Infinite for
-            // the sprites below, pre-fetched ahead of their release. Not yet enabled here --
-            // uncomment the matching line once a sprite's Frozen variant actually goes live.
-            // if (spriteName === 'Specks') return ['Base', 'Infinite', 'Frozen'];
-            // if (spriteName === 'Stitchup') return ['Base', 'Infinite', 'Frozen'];
-            // if (spriteName === 'Fixem') return ['Base', 'Infinite', 'Frozen'];
-            // if (spriteName === 'Burdie') return ['Base', 'Infinite', 'Frozen'];
-            // if (spriteName === 'Maddival') return ['Base', 'Infinite', 'Frozen'];
-            // if (spriteName === 'Durrry') return ['Base', 'Infinite', 'Frozen'];
-            // if (spriteName === 'Cammo') return ['Base', 'Infinite', 'Frozen'];
-            // if (spriteName === 'Dirk') return ['Base', 'Infinite', 'Frozen'];
-            // if (spriteName === 'Fin') return ['Base', 'Infinite', 'Frozen'];
-            // if (spriteName === 'Pepp') return ['Base', 'Infinite', 'Frozen'];
-            // if (spriteName === 'Chiri') return ['Base', 'Infinite', 'Frozen'];
-            // if (spriteName === 'Snowbud') return ['Base', 'Infinite', 'Frozen'];
-            // if (spriteName === 'Glitch') return ['Base', 'Infinite', 'Frozen'];
+            // As of 2026-12-24, every other Infinite-season "new sprite" has its Frozen
+            // variant live too (Specks, Stitchup, Fixem, Burdie, Maddival, Durrry, Cammo,
+            // Dirk, Fin, Pepp, Chiri, Snowbud, Glitch) -- images were pre-fetched for all of
+            // them in advance, so this just folds Frozen into their default variant list.
+            const FROZEN_LIVE = ['Specks', 'Stitchup', 'Fixem', 'Burdie', 'Maddival', 'Durrry',
+                'Cammo', 'Dirk', 'Fin', 'Pepp', 'Chiri', 'Snowbud', 'Glitch'];
+            if (FROZEN_LIVE.includes(spriteName)) return ['Base', 'Infinite', 'Frozen'];
             return ['Base', 'Infinite'];
         };
 
